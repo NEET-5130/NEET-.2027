@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<index.html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -13,7 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; margin: 0; }
+    .hidden { display: none !important; }
     .palette-btn { transition: transform 0.12s ease, box-shadow 0.12s ease; }
     .palette-btn:hover { transform: translateY(-1px); }
     .slot-card { transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -72,7 +73,6 @@
   <!-- ==================== 2. SYLLABUS & SCORE BOOSTER HUB ==================== -->
   <section id="hub-screen" class="hidden min-h-screen flex-col">
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-      <!-- Top Student & Backup Bar -->
       <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-emerald-600 text-white flex items-center justify-center font-extrabold text-sm shadow-sm">
@@ -94,7 +94,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <button id="btn-open-add-test" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition">+ Add / Paste Test JSON</button>
           <button id="btn-hub-all-analytics" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">Analytics</button>
-          <button id="btn-export-data" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Export Backup</button>
+          <button id="btn-export-data" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Export Backup</button>
           <label class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer">
             Import Backup
             <input id="import-json-input" type="file" accept=".json" class="hidden" />
@@ -103,11 +103,9 @@
         </div>
       </div>
 
-      <!-- Primary Category Bar: Topic Wise Test (with Class 11 & Class 12 inside) | Biology | Chemistry | Physics | Score Booster -->
       <div class="bg-gradient-to-r from-slate-50 via-indigo-50/40 to-slate-50 border-t border-slate-200">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2">
-            <!-- 1. Topic Wise Test (contains Class 11 & Class 12 inside) -->
             <div id="topic-wise-pill" class="inline-flex items-center gap-1.5 p-1 rounded-xl border transition">
               <button type="button" id="btn-mode-topic-wise" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1.5">
                 <span>📚 Topic Wise Test</span>
@@ -117,7 +115,6 @@
               <button type="button" data-class="Class 12" class="class-sub-tab px-2.5 py-1 rounded-lg text-xs font-extrabold transition">Class 12</button>
             </div>
 
-            <!-- 2. Beside Topic Wise Test: Biology, Chemistry, Physics -->
             <button type="button" data-main-tab="Biology" class="main-nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
               <span>🧬 Biology</span>
             </button>
@@ -128,20 +125,17 @@
               <span>⚛️ Physics</span>
             </button>
 
-            <!-- 3. Score Booster Section -->
             <button type="button" data-main-tab="Score Booster" class="main-nav-tab px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5">
               <span>🚀 Score Booster</span>
             </button>
           </div>
 
-          <!-- Search Input -->
           <div class="flex items-center gap-2 flex-1 min-w-[210px] max-w-xs">
             <input id="chapter-search" type="search" placeholder="Search chapter or test..."
               class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium outline-none focus:ring-2 focus:ring-indigo-500 shadow-2xs" />
           </div>
         </div>
 
-        <!-- Secondary Context Sub-bar (Subject filter inside Topic Wise Test, or Class filter inside Biology/Chemistry/Physics) -->
         <div id="secondary-filter-bar" class="max-w-7xl mx-auto px-4 pb-3 flex flex-wrap items-center justify-between gap-2">
           <div id="secondary-filter-controls" class="flex flex-wrap items-center gap-2"></div>
           <div id="section-summary-badge" class="text-[11px] font-bold text-slate-600 bg-white px-3 py-1 rounded-full border border-slate-200"></div>
@@ -296,7 +290,7 @@
   </section>
 
   <!-- ==================== 5. EASY TEST BUILDER MODAL (ADD / PASTE JSON FOR T1..T10) ==================== -->
-  <div id="add-test-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="add-test-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4">
     <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
         <div>
@@ -475,11 +469,9 @@
     };
 
     const TEST_SLOTS = ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10"];
-    // Keep exact same localStorage keys so zero existing user tests or attempt history is ever lost!
     const CUSTOM_TESTS_KEY = "NEET_CBT_CUSTOM_TESTS_V1";
     const STORAGE_KEY_ALL = "NEET_CBT_HUB_ALL_USERS_V1";
 
-    // Build all chapters & Score Booster modules x 10 slots (T1..T10)
     const CHAPTER_CATALOG = [];
     Object.entries(SYLLABUS_DATA).forEach(([cls, subjects]) => {
       Object.entries(subjects).forEach(([subj, chapters]) => {
@@ -547,7 +539,6 @@
       return getAllTestsList().find(t => t.id === id) || null;
     }
 
-    // Seed starter demo MCQs only if user has zero custom tests
     (function seedStarterDemo() {
       const custom = loadCustomTests();
       const demoId = "class_11_biology_ch01__T1";
@@ -620,12 +611,10 @@
     }
 
     let currentUser = null;
-    // Navigation state:
-    // navSection: "Topic Wise Test" | "Biology" | "Chemistry" | "Physics" | "Score Booster"
     let navSection = "Topic Wise Test";
-    let activeClass = "Class 11";          // "Class 11" | "Class 12" | "ALL" (used in subject tabs)
-    let activeSubject = "Biology";         // "Biology" | "Chemistry" | "Physics" (used in Topic Wise Test)
-    let activeBoosterTrack = "ALL";        // "ALL" | "Biology Booster" | "Chemistry Booster" | "Physics Booster" | "Full PCB Rank Booster"
+    let activeClass = "Class 11";
+    let activeSubject = "Biology";
+    let activeBoosterTrack = "ALL";
 
     let activeTest = null;
     let currentIdx = 0;
@@ -792,7 +781,6 @@
         }
       });
 
-      // Secondary Filter Bar
       const secCtrl = document.getElementById("secondary-filter-controls");
       secCtrl.innerHTML = "";
 
@@ -1020,7 +1008,6 @@
       showScreen(hubScreen);
     }
 
-    // Navigation Event Listeners
     document.getElementById("btn-mode-topic-wise").addEventListener("click", () => {
       navSection = "Topic Wise Test";
       if (activeClass === "ALL") activeClass = "Class 11";
@@ -1047,7 +1034,6 @@
 
     document.getElementById("chapter-search").addEventListener("input", () => { if (currentUser) openHub(); });
 
-    // Modal Builder Logic
     const modal = document.getElementById("add-test-modal");
     const mClass = document.getElementById("modal-class");
     const mSubj = document.getElementById("modal-subject");
@@ -1155,7 +1141,6 @@
       if (currentUser) openHub();
     });
 
-    // CBT Engine
     function startTestById(testId, resume = false) {
       const test = getTestById(testId);
       if (!test || !test.questions.length) {
@@ -1458,7 +1443,7 @@
     function renderChart(list) {
       const ctx = document.getElementById("progress-chart").getContext("2d");
       if (progressChartInstance) progressChartInstance.destroy();
-      if (!list.length) return;
+      if (!list.length || typeof Chart === "undefined") return;
       progressChartInstance = new Chart(ctx, {
         type: "line",
         data: {
@@ -1565,4 +1550,14 @@
           if (currentUser) openHub();
           else checkLoginPreview();
         } catch (err) {
-          alert("Imp
+          alert("Import error: " + err.message);
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    checkLoginPreview();
+  </script>
+</body>
+</html>
